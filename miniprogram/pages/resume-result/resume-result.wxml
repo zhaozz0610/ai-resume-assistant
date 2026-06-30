@@ -1,0 +1,230 @@
+<view class="page">
+  <!-- 手绘装饰背景 -->
+  <view class="deco-layer">
+    <view class="deco-dot deco-dot-1 anim-float"></view>
+    <view class="deco-dot deco-dot-2 anim-float"></view>
+    <view class="deco-star deco-star-1 anim-wiggle">✦</view>
+    <view class="deco-star deco-star-2 anim-wiggle">✦</view>
+    <view class="deco-wave deco-wave-1"></view>
+  </view>
+
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back anim-fade-scale" bindtap="goBack">
+      <view class="nav-back-circle">
+        <text class="back-icon">←</text>
+      </view>
+    </view>
+    <view class="nav-title-wrap anim-fade-up">
+      <text class="nav-title">简历结果</text>
+      <view class="nav-title-underline"></view>
+    </view>
+    <view class="nav-menu anim-fade-scale" bindtap="saveResume">
+      <view class="nav-menu-circle">
+        <text class="menu-icon">⋯</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ATS 评分区 -->
+  <view class="score-card anim-fade-up delay-1">
+    <view class="score-card-inner">
+      <view class="score-left">
+        <view class="score-label-row">
+          <view class="label-dot"></view>
+          <text class="score-label">ATS 通过率</text>
+        </view>
+        <view class="score-number-row">
+          <text class="score-num anim-pop delay-2">{{atsScore}}</text>
+          <text class="score-unit">/100</text>
+        </view>
+        <view class="score-level-wrap">
+          <view class="score-level excellent" wx:if="{{atsScore >= 80}}">
+            <text class="level-emoji">★</text>
+            <text class="level-text">优秀</text>
+          </view>
+          <view class="score-level good" wx:elif="{{atsScore >= 60}}">
+            <text class="level-emoji">✦</text>
+            <text class="level-text">良好</text>
+          </view>
+          <view class="score-level warn" wx:else>
+            <text class="level-emoji">✎</text>
+            <text class="level-text">待提升</text>
+          </view>
+        </view>
+      </view>
+      <view class="score-right">
+        <view class="ring-wrapper anim-fade-scale delay-2">
+          <view class="ring-bg"></view>
+          <view class="ring-fill" style="transform: rotate({{atsScore * 3.6}}deg)"></view>
+          <view class="ring-center">
+            <text class="ring-percent">{{atsScore}}%</text>
+            <text class="ring-hint">通过率</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="score-bar">
+      <view class="bar-track">
+        <view class="bar-fill" style="width: {{atsScore}}%"></view>
+        <view class="bar-tip" style="left: {{atsScore > 90 ? 90 : atsScore}}%">
+          <view class="tip-dot"></view>
+        </view>
+      </view>
+      <view class="bar-legend">
+        <text class="legend-text">0</text>
+        <text class="legend-hint">基于文本匹配评估</text>
+        <text class="legend-text">100</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="content-scroll" scroll-y>
+    <view class="content-area">
+
+      <!-- 简历预览区 -->
+      <view class="resume-paper anim-fade-up delay-2" wx:if="{{!isGenerating}}">
+        <view class="paper-tape"></view>
+        <view class="paper-header">
+          <view class="header-deco">
+            <view class="deco-mini-star anim-breathe">✦</view>
+            <view class="deco-line"></view>
+          </view>
+          <view class="name-row">
+            <text class="resume-name">{{resume.name || '姓名'}}</text>
+            <view class="pdf-badge" bindtap="exportPDF">
+              <text class="badge-icon">⬇</text>
+              <text class="badge-text">PDF</text>
+            </view>
+          </view>
+          <view class="target-tag">
+            <view class="target-dot"></view>
+            <text class="resume-target">{{resume.targetPosition || '目标职位'}}</text>
+          </view>
+          <view class="contact-row" wx:if="{{resume.basic}}">
+            <view class="contact-item" wx:if="{{resume.basic.phone}}">
+              <text class="contact-emoji">☎</text>
+              <text class="contact-text">{{resume.basic.phone}}</text>
+            </view>
+            <view class="contact-item" wx:if="{{resume.basic.email}}">
+              <text class="contact-emoji">✉</text>
+              <text class="contact-text">{{resume.basic.email}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="paper-divider">
+          <view class="divider-dot"></view>
+          <view class="divider-dot"></view>
+          <view class="divider-dot"></view>
+        </view>
+
+        <view class="paper-body">
+          <view class="resume-section anim-slide-left delay-{{index % 3 + 1}}" wx:for="{{resume.sections}}" wx:key="title">
+            <view class="sec-head">
+              <view class="sec-mark"></view>
+              <text class="sec-title">{{item.title}}</text>
+            </view>
+            <view class="sec-content">{{item.content}}</view>
+          </view>
+          <view class="empty-section" wx:if="{{!resume.sections || resume.sections.length === 0}}">
+            <view class="empty-emoji">✎</view>
+            <text class="empty-text">未解析到分区内容</text>
+            <text class="empty-hint">请返回补充经历、项目或技能后重新生成</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 加载态 -->
+      <view class="loading-paper" wx:if="{{isGenerating}}">
+        <view class="loading-spinner">
+          <view class="spinner-dot spinner-dot-1"></view>
+          <view class="spinner-dot spinner-dot-2"></view>
+          <view class="spinner-dot spinner-dot-3"></view>
+        </view>
+        <text class="loading-text">正在生成简历...</text>
+      </view>
+
+      <!-- 操作区 -->
+      <view class="action-section anim-fade-up delay-3">
+        <view class="section-head">
+          <view class="head-mark"></view>
+          <text class="section-title">快捷操作</text>
+          <view class="head-deco-line"></view>
+        </view>
+        <view class="action-grid">
+          <view class="action-card anim-pop delay-2" bindtap="copyResume">
+            <view class="action-icon-wrap icon-orange">
+              <text class="action-icon">⎘</text>
+            </view>
+            <text class="action-name">复制内容</text>
+            <text class="action-desc">一键复制全部</text>
+          </view>
+          <view class="action-card anim-pop delay-3" bindtap="saveResume">
+            <view class="action-icon-wrap icon-mint">
+              <text class="action-icon">☆</text>
+            </view>
+            <text class="action-name">保存简历</text>
+            <text class="action-desc">存到本地</text>
+          </view>
+          <view class="action-card anim-pop delay-4" bindtap="diagnoseResume">
+            <view class="action-icon-wrap icon-yellow">
+              <text class="action-icon">✦</text>
+            </view>
+            <text class="action-name">ATS诊断</text>
+            <text class="action-desc">深度分析</text>
+          </view>
+          <view class="action-card anim-pop delay-5" bindtap="exportPDF">
+            <view class="action-icon-wrap icon-caramel">
+              <text class="action-icon">⬇</text>
+            </view>
+            <text class="action-name">导出PDF</text>
+            <text class="action-desc">专业排版</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 改进建议区 -->
+      <view class="suggestion-card anim-fade-up delay-4" wx:if="{{suggestions.length > 0}}">
+        <view class="sug-head">
+          <view class="sug-head-left">
+            <view class="sug-icon-wrap">
+              <text class="sug-icon">✎</text>
+            </view>
+            <text class="sug-title">改进建议</text>
+          </view>
+          <view class="sug-count">
+            <text class="count-num">{{suggestions.length}}</text>
+            <text class="count-unit">条</text>
+          </view>
+        </view>
+        <view class="suggestion-list">
+          <view class="sug-item anim-fade-up delay-{{index + 1}}" wx:for="{{suggestions}}" wx:key="index">
+            <view class="sug-num-circle">
+              <text class="sug-num">{{index + 1}}</text>
+            </view>
+            <view class="sug-content">
+              <view class="sug-quote"></view>
+              <text class="sug-text">{{item.text}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="bottom-pad"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar anim-fade-up delay-5">
+    <button class="btn-secondary" bindtap="goBack">
+      <text class="btn-secondary-text">重新编辑</text>
+    </button>
+    <button class="btn-primary" bindtap="exportPDF" loading="{{isExporting}}" disabled="{{isExporting}}">
+      <view class="btn-shimmer"></view>
+      <text class="btn-text">{{isExporting ? '生成中...' : '导出PDF'}}</text>
+      <text class="btn-arrow" wx:if="{{!isExporting}}">→</text>
+    </button>
+  </view>
+</view>

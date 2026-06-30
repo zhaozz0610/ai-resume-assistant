@@ -1,0 +1,186 @@
+<view class="page">
+  <!-- 背景手绘装饰元素 -->
+  <view class="bg-decor">
+    <view class="bg-dot bg-dot-1 anim-float"></view>
+    <view class="bg-dot bg-dot-2 anim-float"></view>
+    <view class="bg-dot bg-dot-3 anim-float"></view>
+    <view class="bg-dot bg-dot-4 anim-float"></view>
+    <view class="bg-dot bg-dot-5 anim-float"></view>
+    <view class="bg-wave bg-wave-1"></view>
+    <view class="bg-wave bg-wave-2"></view>
+    <view class="bg-star bg-star-1 anim-wiggle">✦</view>
+    <view class="bg-star bg-star-2 anim-wiggle">✧</view>
+    <view class="bg-star bg-star-3 anim-wiggle">✦</view>
+  </view>
+
+  <!-- 顶部品牌区 -->
+  <view class="header">
+    <view class="brand anim-fade-up">
+      <view class="logo anim-pop">
+        <text class="logo-text">简</text>
+        <view class="logo-star">✦</view>
+      </view>
+      <view class="brand-info">
+        <text class="brand-name">简历助手</text>
+        <view class="brand-tag-row">
+          <view class="brand-tag-dot"></view>
+          <text class="brand-tag">AI 温暖陪伴</text>
+        </view>
+      </view>
+    </view>
+    <view class="user-area">
+      <view wx:if="{{hasUserInfo}}" class="user-avatar-wrap">
+        <image
+          class="user-avatar"
+          src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"
+          mode="aspectFill"
+        ></image>
+        <view class="user-avatar-decor"></view>
+      </view>
+      <button
+        wx:else
+        class="login-btn"
+        open-type="getUserInfo"
+        bindgetuserinfo="getUserInfo"
+      >
+        <text class="login-text">登录</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- Hero 区域 -->
+  <view class="hero">
+    <view class="hero-card anim-fade-up delay-1">
+      <view class="hero-decor hero-decor-star anim-breathe">✦</view>
+      <view class="hero-decor hero-decor-star-2 anim-breathe">✧</view>
+      <view class="hero-decor hero-decor-dot-1"></view>
+      <view class="hero-decor hero-decor-dot-2"></view>
+      <view class="hero-decor hero-decor-dot-3"></view>
+      <view class="hero-decor hero-decor-wave"></view>
+
+      <view class="hero-tag">
+        <view class="hero-tag-dot"></view>
+        <text class="hero-tag-text">温暖你的求职路</text>
+      </view>
+
+      <view class="hero-motto">{{motto}}</view>
+
+      <view class="hero-sub-row">
+        <view class="hero-sub-dot"></view>
+        <text class="hero-sub-text">AI 智能简历 · 让每个机会都看见你</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口区 -->
+  <view class="features">
+    <view class="section-header">
+      <view class="section-title-row">
+        <view class="section-title-decor"></view>
+        <text class="section-title-text">功能导航</text>
+      </view>
+      <text class="section-sub-text">选一个开始吧 ✿</text>
+    </view>
+
+    <view class="feature-grid">
+      <block wx:for="{{features}}" wx:key="action">
+        <view
+          class="feature-card anim-fade-up delay-{{index + 1}} {{index === 0 || index === 3 ? 'tilt-left' : 'tilt-right'}}"
+          wx:if="{{item.action === 'goToResumeForm'}}"
+          bindtap="goToResumeForm"
+        >
+          <view class="card-icon-wrap anim-pop" style="background: {{item.color}}">
+            <text class="card-icon-emoji">{{item.icon}}</text>
+            <view class="card-icon-dot"></view>
+          </view>
+          <view class="card-body">
+            <text class="card-title">{{item.title}}</text>
+            <text class="card-desc">{{item.desc}}</text>
+          </view>
+          <view class="card-arrow">
+            <text class="arrow-text">→</text>
+          </view>
+        </view>
+
+        <view
+          class="feature-card anim-fade-up delay-{{index + 1}} {{index === 0 || index === 3 ? 'tilt-left' : 'tilt-right'}}"
+          wx:elif="{{item.action === 'goToDiagnosis'}}"
+          bindtap="goToDiagnosis"
+        >
+          <view class="card-icon-wrap anim-pop" style="background: {{item.color}}">
+            <text class="card-icon-emoji">{{item.icon}}</text>
+            <view class="card-icon-dot"></view>
+          </view>
+          <view class="card-body">
+            <text class="card-title">{{item.title}}</text>
+            <text class="card-desc">{{item.desc}}</text>
+          </view>
+          <view class="card-arrow">
+            <text class="arrow-text">→</text>
+          </view>
+        </view>
+
+        <view
+          class="feature-card anim-fade-up delay-{{index + 1}} {{index === 0 || index === 3 ? 'tilt-left' : 'tilt-right'}}"
+          wx:elif="{{item.action === 'goToDeliveryList'}}"
+          bindtap="goToDeliveryList"
+        >
+          <view class="card-icon-wrap anim-pop" style="background: {{item.color}}">
+            <text class="card-icon-emoji">{{item.icon}}</text>
+            <view class="card-icon-dot"></view>
+          </view>
+          <view class="card-body">
+            <text class="card-title">{{item.title}}</text>
+            <text class="card-desc">{{item.desc}}</text>
+          </view>
+          <view class="card-arrow">
+            <text class="arrow-text">→</text>
+          </view>
+        </view>
+
+        <view
+          class="feature-card anim-fade-up delay-{{index + 1}} {{index === 0 || index === 3 ? 'tilt-left' : 'tilt-right'}}"
+          wx:elif="{{item.action === 'goToInterview'}}"
+          bindtap="goToInterview"
+        >
+          <view class="card-icon-wrap anim-pop" style="background: {{item.color}}">
+            <text class="card-icon-emoji">{{item.icon}}</text>
+            <view class="card-icon-dot"></view>
+          </view>
+          <view class="card-body">
+            <text class="card-title">{{item.title}}</text>
+            <text class="card-desc">{{item.desc}}</text>
+          </view>
+          <view class="card-arrow">
+            <text class="arrow-text">→</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部 CTA 区域 -->
+  <view class="cta">
+    <view class="cta-card anim-fade-up delay-5">
+      <view class="cta-decor cta-decor-star-1">✦</view>
+      <view class="cta-decor cta-decor-star-2">✧</view>
+      <view class="cta-decor cta-decor-dot"></view>
+      <view class="cta-decor cta-decor-wave"></view>
+
+      <view class="cta-content">
+        <text class="cta-title">准备好开始了吗？</text>
+        <text class="cta-desc">2 分钟，生成你的专属简历</text>
+      </view>
+      <button class="cta-btn anim-fade-up delay-6" bindtap="goToResumeForm">
+        <view class="shimmer-overlay"></view>
+        <text class="cta-btn-text">立即开始</text>
+        <text class="cta-btn-arrow">→</text>
+      </button>
+    </view>
+
+    <view class="footer anim-fade-up delay-6">
+      <view class="footer-wave"></view>
+      <text class="footer-text">简历助手 · 让好工作找到你</text>
+    </view>
+  </view>
+</view>

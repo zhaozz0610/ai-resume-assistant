@@ -1,0 +1,10 @@
+{
+  "name": "generateResumePDF",
+  "version": "1.0.0",
+  "description": "AI简历PDF生成云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "pdfkit": "^0.14.0"
+  }
+}

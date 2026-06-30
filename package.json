@@ -1,0 +1,12 @@
+{
+  "name": "AI简历助手",
+  "version": "1.0.0",
+  "description": "TRAE AI 创造力大赛参赛作品 - AI简历助手小程序",
+  "scripts": {
+    "dev": "npm run build",
+    "build": "echo '请在微信开发者工具中编译'"
+  },
+  "keywords": ["简历", "AI", "微信小程序", "求职"],
+  "author": "",
+  "license": "MIT"
+}

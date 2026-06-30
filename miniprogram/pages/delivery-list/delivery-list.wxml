@@ -1,0 +1,92 @@
+<view class="page">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-title">投递管理</text>
+    <view class="nav-action">
+      <text class="add-btn" bindtap="goToAdd">+ 添加</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-value">{{deliveryStats.total}}</text>
+      <text class="stat-label">全部投递</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{deliveryStats.interview}}</text>
+      <text class="stat-label">面试中</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{deliveryStats.offer}}</text>
+      <text class="stat-label">已录用</text>
+    </view>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-section">
+    <view 
+      class="filter-tag {{item.active ? 'active' : ''}}" 
+      wx:for="{{statusFilters}}" 
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="setFilter"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 投递列表 -->
+  <scroll-view class="delivery-scroll" scroll-y>
+    <view class="delivery-list" wx:if="{{deliveries.length > 0}}">
+      <view 
+        class="delivery-card" 
+        wx:for="{{deliveries}}" 
+        wx:key="id"
+        bindtap="viewDelivery"
+        data-delivery="{{item}}"
+      >
+        <view class="delivery-header">
+          <view class="company-info">
+            <text class="company-name">{{item.company}}</text>
+            <text class="position-name">{{item.position}}</text>
+          </view>
+          <view class="status-badge" style="--status-color: {{item.statusColor}}">
+            {{item.statusText}}
+          </view>
+        </view>
+        
+        <view class="delivery-body">
+          <view class="delivery-detail">
+            <text class="detail-icon">📅</text>
+            <text class="detail-text">{{item.date}}</text>
+          </view>
+          <view class="delivery-detail">
+            <text class="detail-icon">📍</text>
+            <text class="detail-text">{{item.location || '未填写'}}</text>
+          </view>
+        </view>
+
+        <view class="delivery-footer">
+          <text class="salary">{{item.salary || '薪资未透露'}}</text>
+          <view class="actions">
+            <text class="action-btn edit" bindtap="editDelivery">编辑</text>
+            <text class="action-btn delete" bindtap="deleteDelivery" data-id="{{item.id}}">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{deliveries.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-title">暂无投递记录</text>
+      <text class="empty-desc">点击右上角添加你的第一条投递</text>
+    </view>
+  </scroll-view>
+</view>

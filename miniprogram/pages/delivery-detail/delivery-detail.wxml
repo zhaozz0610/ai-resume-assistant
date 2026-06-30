@@ -1,0 +1,84 @@
+<view class="page" wx:if="{{delivery}}">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-title">投递详情</text>
+    <view class="nav-action">
+      <text class="edit-btn" bindtap="goToEdit">编辑</text>
+    </view>
+  </view>
+
+  <!-- 详情卡片 -->
+  <scroll-view class="detail-scroll" scroll-y>
+    <view class="detail-content">
+      <!-- 公司信息 -->
+      <view class="info-card">
+        <view class="card-header">
+          <text class="company-name">{{delivery.company}}</text>
+          <view class="status-badge" style="--status-color: {{delivery.statusColor}}">
+            {{delivery.statusText}}
+          </view>
+        </view>
+        <text class="position-name">{{delivery.position}}</text>
+      </view>
+
+      <!-- 基本信息 -->
+      <view class="detail-card">
+        <view class="detail-item">
+          <view class="item-icon">📅</view>
+          <view class="item-content">
+            <text class="item-label">投递日期</text>
+            <text class="item-value">{{delivery.date}}</text>
+          </view>
+        </view>
+
+        <view class="detail-item">
+          <view class="item-icon">📍</view>
+          <view class="item-content">
+            <text class="item-label">工作地点</text>
+            <text class="item-value">{{delivery.location || '未填写'}}</text>
+          </view>
+        </view>
+
+        <view class="detail-item">
+          <view class="item-icon">💰</view>
+          <view class="item-content">
+            <text class="item-label">薪资范围</text>
+            <text class="item-value">{{delivery.salary || '未透露'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 备注信息 -->
+      <view class="detail-card" wx:if="{{delivery.notes}}">
+        <view class="card-title">
+          <text class="title-icon">📝</text>
+          <text class="title-text">备注信息</text>
+        </view>
+        <text class="notes-content">{{delivery.notes}}</text>
+      </view>
+
+      <!-- 状态变更 -->
+      <view class="detail-card">
+        <view class="card-title">
+          <text class="title-icon">🔄</text>
+          <text class="title-text">更新状态</text>
+        </view>
+        <view class="status-options">
+          <view 
+            class="status-option {{delivery.status === item.value ? 'active' : ''}}"
+            wx:for="{{statusOptions}}" 
+            wx:key="value"
+            data-value="{{item.value}}"
+            bindtap="updateStatus"
+            style="--status-color: {{item.color}}"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

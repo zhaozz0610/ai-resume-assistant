@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/resume-form/resume-form",
+    "pages/resume-result/resume-result",
+    "pages/delivery-list/delivery-list",
+    "pages/delivery-add/delivery-add",
+    "pages/delivery-detail/delivery-detail",
+    "pages/resume-diagnosis/resume-diagnosis",
+    "pages/interview/interview"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#6366f1",
+    "navigationBarTitleText": "AI简历助手",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

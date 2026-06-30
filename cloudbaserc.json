@@ -1,0 +1,19 @@
+{
+  "envId": "your-cloudbase-env-id",
+  "functionRoot": "cloudfunctions",
+  "functions": [
+    {
+      "name": "parsePDF",
+      "handler": "index.main",
+      "runtime": "Nodejs16.13",
+      "timeout": 30,
+      "memorySize": 512,
+      "type": "Event",
+      "installDependency": true,
+      "triggers": [],
+      "ignore": [
+        "node_modules/**"
+      ]
+    }
+  ]
+}

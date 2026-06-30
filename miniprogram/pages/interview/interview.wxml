@@ -1,0 +1,209 @@
+<view class="page">
+  <!-- 手绘装饰背景 -->
+  <view class="deco-layer">
+    <view class="deco-dot deco-dot-1 anim-float"></view>
+    <view class="deco-dot deco-dot-2 anim-float"></view>
+    <view class="deco-dot deco-dot-3 anim-float"></view>
+    <view class="deco-star deco-star-1 anim-breathe">✦</view>
+    <view class="deco-star deco-star-2 anim-breathe">✦</view>
+    <view class="deco-wave deco-wave-1"></view>
+  </view>
+
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back anim-fade-scale" bindtap="goBack">
+      <view class="nav-back-circle">
+        <text class="back-icon">←</text>
+      </view>
+    </view>
+    <view class="nav-title-wrap anim-fade-up">
+      <text class="nav-title">模拟面试</text>
+      <view class="nav-title-underline"></view>
+    </view>
+    <view class="nav-badge anim-fade-scale">
+      <text class="badge-current">{{currentIndex + 1}}</text>
+      <text class="badge-sep">/</text>
+      <text class="badge-total">{{questions.length}}</text>
+    </view>
+  </view>
+
+  <!-- 进度条区（放在导航栏下方，避开胶囊） -->
+  <view class="progress-section anim-fade-up delay-1">
+    <view class="progress-info">
+      <view class="progress-left">
+        <view class="progress-dot"></view>
+        <text class="progress-label">面试进度</text>
+      </view>
+      <view class="progress-right">
+        <text class="progress-position">{{targetPosition || '软件工程师'}}</text>
+        <text class="progress-tip">共 {{questions.length}} 道题</text>
+      </view>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{questions.length ? ((currentIndex + 1) / questions.length) * 100 : 0}}%"></view>
+      <view class="progress-bubble" style="left: {{questions.length ? ((currentIndex + 1) / questions.length) * 100 : 0}}%">
+        <text class="bubble-text">{{currentIndex + 1}}</text>
+      </view>
+    </view>
+    <view class="progress-stars">
+      <view class="star-row">
+        <view class="p-star {{index < currentIndex + 1 ? 'active' : ''}}" wx:for="{{questions}}" wx:key="index">
+          <text class="p-star-icon">★</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="main-scroll" scroll-y>
+    <view class="main-content">
+
+      <!-- 加载状态 -->
+      <view class="loading-card anim-fade-scale delay-1" wx:if="{{isGenerating}}">
+        <view class="loading-illustration">
+          <view class="loading-circle">
+            <view class="loading-dot loading-dot-1 spinner-dot"></view>
+            <view class="loading-dot loading-dot-2 spinner-dot"></view>
+            <view class="loading-dot loading-dot-3 spinner-dot"></view>
+          </view>
+        </view>
+        <text class="loading-title">正在准备面试...</text>
+        <text class="loading-desc">AI 面试官正在为你出题</text>
+        <view class="loading-deco">
+          <view class="loading-wave"></view>
+        </view>
+      </view>
+
+      <view class="interview-main" wx:if="{{!isGenerating}}">
+
+        <!-- 问题卡片 -->
+        <view class="question-card anim-fade-up delay-2">
+          <view class="q-tape"></view>
+          <view class="q-head">
+            <view class="q-tag">
+              <view class="q-tag-dot"></view>
+              <text class="q-tag-text">问题 {{currentIndex + 1}}</text>
+            </view>
+            <view class="q-deco">
+              <text class="q-deco-star anim-wiggle">✦</text>
+            </view>
+          </view>
+          <view class="q-text">{{currentQuestion}}</view>
+          <view class="q-footer">
+            <view class="q-tip">
+              <text class="tip-icon">💡</text>
+              <text class="tip-text">建议结构化回答，突出重点</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 回答区 -->
+        <view class="answer-card anim-fade-up delay-3">
+          <view class="answer-head">
+            <view class="answer-title-row">
+              <view class="answer-mark"></view>
+              <text class="answer-title">你的回答</text>
+            </view>
+            <view class="answer-count-wrap">
+              <text class="answer-count">{{userAnswer.length}}</text>
+              <text class="answer-count-unit">字</text>
+            </view>
+          </view>
+          <view class="textarea-wrapper">
+            <textarea
+              class="answer-input"
+              placeholder="请输入你的回答，尽量分点表达，条理清晰..."
+              placeholder-class="input-placeholder"
+              bindinput="onAnswerInput"
+              value="{{userAnswer}}"
+              disabled="{{isAnswering}}"
+              maxlength="-1"
+              auto-height
+            ></textarea>
+          </view>
+
+          <button
+            class="submit-btn"
+            bindtap="submitAnswer"
+            disabled="{{isAnswering || !hasAnswer}}"
+            loading="{{isAnswering}}"
+          >
+            <view class="btn-shimmer"></view>
+            <view class="submit-btn-inner">
+              <text class="submit-text" wx:if="{{!isAnswering}}">提交回答</text>
+              <text class="submit-text" wx:else>评价中...</text>
+              <text class="submit-arrow" wx:if="{{!isAnswering && hasAnswer}}">→</text>
+            </view>
+          </button>
+        </view>
+
+        <!-- AI 反馈区 -->
+        <view class="feedback-card anim-slide-right delay-1" wx:if="{{aiFeedback}}">
+          <view class="fb-head">
+            <view class="fb-title-row">
+              <view class="fb-icon-wrap">
+                <text class="fb-icon">✓</text>
+              </view>
+              <view class="fb-title-block">
+                <text class="fb-title">AI 评价</text>
+                <view class="fb-title-deco"></view>
+              </view>
+            </view>
+            <view class="fb-deco">
+              <view class="fb-deco-dot"></view>
+              <view class="fb-deco-dot"></view>
+              <view class="fb-deco-dot"></view>
+            </view>
+          </view>
+          <view class="fb-body">{{aiFeedback}}</view>
+
+          <button class="next-btn" bindtap="nextQuestion">
+            <view class="btn-shimmer"></view>
+            <view class="next-btn-inner">
+              <text class="next-text">{{currentIndex < questions.length - 1 ? '下一题' : '查看结果'}}</text>
+              <text class="next-arrow">→</text>
+            </view>
+          </button>
+        </view>
+
+        <!-- 历史记录区 -->
+        <view class="history-card anim-fade-up delay-4" wx:if="{{chatHistory.length > 0}}">
+          <view class="hist-head">
+            <view class="hist-title-row">
+              <view class="hist-icon-wrap">
+                <text class="hist-icon">✎</text>
+              </view>
+              <text class="hist-title">面试记录</text>
+            </view>
+            <view class="hist-count-wrap">
+              <text class="hist-count">{{chatHistory.length}}</text>
+              <text class="hist-count-unit">题</text>
+            </view>
+          </view>
+          <view class="hist-list">
+            <view class="hist-item anim-fade-up delay-{{index + 1}}" wx:for="{{chatHistory}}" wx:key="index">
+              <view class="hist-num-circle">
+                <text class="hist-num">{{index + 1}}</text>
+              </view>
+              <view class="hist-main">
+                <view class="hist-q-row">
+                  <view class="hist-q-mark">Q</view>
+                  <text class="hist-question">{{item.question}}</text>
+                </view>
+                <view class="hist-a-row" wx:if="{{item.answer}}">
+                  <view class="hist-a-mark">A</view>
+                  <text class="hist-answer">{{item.answer}}</text>
+                </view>
+              </view>
+              <view class="hist-score-wrap {{item.score != null && item.score > 0 ? 'has-score' : ''}}">
+                <text class="hist-score-num">{{item.score != null ? item.score : '--'}}</text>
+                <text class="hist-score-unit">分</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="bottom-pad"></view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

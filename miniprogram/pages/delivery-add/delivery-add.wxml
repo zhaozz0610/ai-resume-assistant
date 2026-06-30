@@ -1,0 +1,124 @@
+<view class="page">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-title">添加投递记录</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 表单内容 -->
+  <scroll-view class="form-scroll" scroll-y>
+    <view class="form-content">
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-icon">🏢</text>
+          <text class="section-title">公司信息</text>
+        </view>
+
+        <view class="input-group">
+          <text class="input-label">公司名称 *</text>
+          <input 
+            class="input-field" 
+            placeholder="请输入公司名称"
+            data-field="company"
+            bindinput="onInput"
+            value="{{formData.company}}"
+          />
+        </view>
+
+        <view class="input-group">
+          <text class="input-label">职位名称 *</text>
+          <input 
+            class="input-field" 
+            placeholder="请输入职位名称"
+            data-field="position"
+            bindinput="onInput"
+            value="{{formData.position}}"
+          />
+        </view>
+
+        <view class="input-row">
+          <view class="input-group half">
+            <text class="input-label">投递日期 *</text>
+            <input 
+              class="input-field" 
+              placeholder="2024-01-01"
+              data-field="date"
+              bindinput="onInput"
+              value="{{formData.date}}"
+            />
+          </view>
+          <view class="input-group half">
+            <text class="input-label">工作地点</text>
+            <input 
+              class="input-field" 
+              placeholder="城市名称"
+              data-field="location"
+              bindinput="onInput"
+              value="{{formData.location}}"
+            />
+          </view>
+        </view>
+
+        <view class="input-group">
+          <text class="input-label">薪资范围</text>
+          <input 
+            class="input-field" 
+            placeholder="例如：15k-25k"
+            data-field="salary"
+            bindinput="onInput"
+            value="{{formData.salary}}"
+          />
+        </view>
+      </view>
+
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-icon">📊</text>
+          <text class="section-title">当前状态</text>
+        </view>
+
+        <view class="status-grid">
+          <view 
+            class="status-item {{selectedStatus === item.value ? 'active' : ''}}"
+            wx:for="{{statusOptions}}" 
+            wx:key="value"
+            data-value="{{item.value}}"
+            bindtap="onStatusChange"
+            style="--status-color: {{item.color}}"
+          >
+            <text class="status-dot"></text>
+            <text class="status-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-section">
+        <view class="section-header">
+          <text class="section-icon">📝</text>
+          <text class="section-title">备注信息</text>
+        </view>
+
+        <view class="input-group">
+          <textarea 
+            class="input-field textarea" 
+            placeholder="面试记录、联系人信息等..."
+            data-field="notes"
+            bindinput="onInput"
+            value="{{formData.notes}}"
+          ></textarea>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部保存按钮 -->
+  <view class="bottom-bar">
+    <button class="save-btn" bindtap="saveDelivery">
+      <text class="btn-icon">✅</text>
+      <text class="btn-text">保存记录</text>
+    </button>
+  </view>
+</view>

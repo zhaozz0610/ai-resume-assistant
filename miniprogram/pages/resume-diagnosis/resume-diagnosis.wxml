@@ -1,0 +1,187 @@
+<view class="page">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="nav-title">ATS 诊断报告</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 分析中状态 -->
+  <view class="analyzing-state" wx:if="{{isAnalyzing}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">AI 正在分析简历...</text>
+  </view>
+
+  <!-- 输入表单 -->
+  <scroll-view class="input-scroll" scroll-y wx:if="{{!isAnalyzing && !diagnosis}}">
+    <view class="input-section">
+      <view class="input-card">
+        <view class="input-header">
+          <text class="input-icon">🔍</text>
+          <text class="input-title">ATS 简历诊断</text>
+        </view>
+        <text class="input-desc">输入你的目标职位和简历内容，AI 将分析简历匹配度</text>
+
+        <view class="form-group">
+          <text class="form-label">目标职位 *</text>
+          <view class="input-wrapper">
+            <input 
+              class="form-input" 
+              placeholder="例如：前端开发工程师"
+              bindinput="onPositionInput"
+              value="{{targetPosition}}"
+            />
+          </view>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">简历内容 *</text>
+          <view class="upload-row">
+            <button 
+              class="upload-btn {{isUploading ? 'uploading' : ''}}" 
+              bindtap="choosePDF"
+              disabled="{{isUploading}}"
+            >
+              <text class="upload-icon">📄</text>
+              <text class="upload-text">{{isUploading ? '解析中...' : fileName ? fileName : '上传PDF简历'}}</text>
+            </button>
+            <text class="upload-tip">支持 PDF 格式，自动提取文字内容</text>
+            <view class="parse-meta" wx:if="{{parsedMeta}}">
+              <text class="parse-meta-text">已识别 {{parsedMeta.numPages}} 页，{{parsedMeta.textLength}} 字</text>
+              <text class="parse-warning" wx:for="{{parsedMeta.warnings}}" wx:key="index">⚠️ {{item}}</text>
+            </view>
+            <view class="upload-error" wx:if="{{uploadError}}">
+              <text class="error-icon">❌</text>
+              <text class="error-text">{{uploadError.message}}</text>
+            </view>
+            <view class="ocr-hint" wx:if="{{uploadError && (uploadError.type === 'no_text' || uploadError.type === 'PDF_NO_TEXT')}}">
+              <text class="hint-icon">💡</text>
+              <text class="hint-text">如果是扫描件，请使用手机自带OCR转文字后粘贴到下方输入框</text>
+            </view>
+          </view>
+          <view class="textarea-wrapper">
+            <textarea 
+              class="form-textarea"
+              placeholder="或直接粘贴你的简历内容..."
+              bindinput="onContentInput"
+              maxlength="-1"
+              value="{{resumeContent}}"
+            ></textarea>
+          </view>
+        </view>
+
+        <button class="start-btn" bindtap="startDiagnosis">
+          <text class="btn-icon">⚡</text>
+          <text class="btn-text">开始诊断</text>
+        </button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 诊断结果 -->
+  <scroll-view class="result-scroll" scroll-y wx:if="{{!isAnalyzing && diagnosis}}">
+    <view class="result-content">
+      <!-- 评分卡片 -->
+      <view class="score-card">
+        <view class="score-header">
+          <text class="score-title">📊 ATS 通过率</text>
+          <view class="score-badge" style="--score-color: {{diagnosis.score >= 80 ? '#10b981' : diagnosis.score >= 60 ? '#f59e0b' : '#ef4444'}}">
+            {{diagnosis.score >= 80 ? '优秀' : diagnosis.score >= 60 ? '良好' : '需优化'}}
+          </view>
+        </view>
+        <view class="score-circle-section">
+          <view class="score-circle">
+            <view class="circle-bg"></view>
+            <view class="circle-fill" style="--score: {{diagnosis.score}}"></view>
+            <view class="circle-inner">
+              <text class="score-value">{{diagnosis.score}}</text>
+              <text class="score-unit">分</text>
+            </view>
+          </view>
+        </view>
+        <view class="score-stats">
+          <view class="stat-item">
+            <text class="stat-value">{{diagnosis.matchedCount}}</text>
+            <text class="stat-label">关键词匹配</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-value">{{diagnosis.unmatchedCount}}</text>
+            <text class="stat-label">关键词缺失</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-value">{{diagnosis.contentLength}}</text>
+            <text class="stat-label">内容长度</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 关键词分析 -->
+      <view class="analysis-card">
+        <view class="card-title">
+          <text class="title-icon">🔑</text>
+          <text class="title-text">关键词分析</text>
+        </view>
+
+        <view class="keyword-section">
+          <view class="keyword-header">
+            <text class="keyword-label">已匹配关键词</text>
+            <text class="keyword-count">{{keywords.matched.length}}/{{diagnosis.totalKeywords}}</text>
+          </view>
+          <view class="keyword-tags">
+            <view class="keyword-tag matched" wx:for="{{keywords.matched}}" wx:key="*this">
+              ✓ {{item}}
+            </view>
+          </view>
+        </view>
+
+        <view class="keyword-section" wx:if="{{keywords.unmatched.length > 0}}">
+          <view class="keyword-header">
+            <text class="keyword-label">建议添加关键词</text>
+          </view>
+          <view class="keyword-tags">
+            <view class="keyword-tag unmatched" wx:for="{{keywords.unmatched}}" wx:key="*this">
+              ✗ {{item}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 改进建议 -->
+      <view class="suggestions-card">
+        <view class="card-title">
+          <text class="title-icon">💡</text>
+          <text class="title-text">改进建议</text>
+        </view>
+        <view class="suggestions-list">
+          <view 
+            class="suggestion-item {{item.type}}" 
+            wx:for="{{suggestions}}" 
+            wx:key="index"
+          >
+            <view class="suggestion-icon">
+              {{item.type === 'success' ? '✅' : item.type === 'warning' ? '⚠️' : item.type === 'tip' ? '💡' : 'ℹ️'}}
+            </view>
+            <view class="suggestion-content">
+              <text class="suggestion-title">{{item.title}}</text>
+              <text class="suggestion-desc">{{item.content}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-bar" wx:if="{{!isAnalyzing && diagnosis}}">
+    <button class="action-btn-secondary" bindtap="goBack">
+      返回修改
+    </button>
+    <button class="action-btn-primary" bindtap="optimizeResume">
+      AI 优化简历
+    </button>
+  </view>
+</view>

@@ -1,0 +1,441 @@
+<view class="page">
+  <!-- 手绘装饰背景 -->
+  <view class="deco-bg">
+    <view class="deco-circle deco-circle-1 anim-float"></view>
+    <view class="deco-circle deco-circle-2 anim-float"></view>
+    <view class="deco-star deco-star-1 anim-wiggle">✦</view>
+    <view class="deco-star deco-star-2 anim-wiggle">✿</view>
+  </view>
+
+  <view class="header">
+    <view class="nav-bar">
+      <view class="nav-back anim-fade-scale" bindtap="goBack">
+        <text class="back-icon">‹</text>
+      </view>
+      <view class="nav-title-wrap anim-fade-up">
+        <text class="nav-title">填写简历</text>
+        <view class="nav-underline"></view>
+      </view>
+      <view class="nav-placeholder"></view>
+    </view>
+
+    <view class="progress-header anim-fade-up delay-1">
+      <view class="progress-info">
+        <view class="progress-left">
+          <text class="progress-label">简历完整度</text>
+          <text class="progress-tip">填写越完整，AI 生成质量越高 ✿</text>
+        </view>
+        <view class="progress-value">
+          <text class="value-num">{{progress}}</text>
+          <text class="value-percent">%</text>
+        </view>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progress}}%"></view>
+        <view class="progress-bubble" style="left: {{progress}}%">●</view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="form-scroll" scroll-y>
+    <view class="form-content">
+
+      <!-- 01 基础信息 -->
+      <view class="form-section anim-fade-up delay-1">
+        <view class="section-head">
+          <view class="section-badge">
+            <text class="badge-num">1</text>
+            <view class="badge-tail"></view>
+          </view>
+          <view class="section-title-wrap">
+            <text class="section-title">基础信息</text>
+            <text class="section-subtitle">让 HR 认识你 ~</text>
+          </view>
+        </view>
+
+        <view class="section-body">
+          <view class="input-group">
+            <text class="input-label">姓名 <text class="required">★</text></text>
+            <view class="input-wrapper">
+              <input
+                class="input-field"
+                placeholder="请输入真实姓名"
+                placeholder-class="input-placeholder"
+                data-field="name"
+                data-value=""
+                bindinput="onInput"
+                value="{{formData.name}}"
+              />
+            </view>
+          </view>
+
+          <view class="input-row">
+            <view class="input-group half">
+              <text class="input-label">性别</text>
+              <view class="input-wrapper">
+                <input
+                  class="input-field"
+                  placeholder="男 / 女"
+                  placeholder-class="input-placeholder"
+                  data-field="gender"
+                  data-value=""
+                  bindinput="onInput"
+                  value="{{formData.gender}}"
+                />
+              </view>
+            </view>
+            <view class="input-group half">
+              <text class="input-label">年龄</text>
+              <view class="input-wrapper">
+                <input
+                  class="input-field"
+                  placeholder="25"
+                  placeholder-class="input-placeholder"
+                  type="number"
+                  data-field="age"
+                  data-value=""
+                  bindinput="onInput"
+                  value="{{formData.age}}"
+                />
+              </view>
+            </view>
+          </view>
+
+          <view class="input-row">
+            <view class="input-group half">
+              <text class="input-label">手机号</text>
+              <view class="input-wrapper">
+                <input
+                  class="input-field"
+                  placeholder="138xxxx8888"
+                  placeholder-class="input-placeholder"
+                  type="number"
+                  data-field="phone"
+                  data-value=""
+                  bindinput="onInput"
+                  value="{{formData.phone}}"
+                />
+              </view>
+            </view>
+            <view class="input-group half">
+              <text class="input-label">邮箱</text>
+              <view class="input-wrapper">
+                <input
+                  class="input-field"
+                  placeholder="email@example.com"
+                  placeholder-class="input-placeholder"
+                  data-field="email"
+                  data-value=""
+                  bindinput="onInput"
+                  value="{{formData.email}}"
+                />
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 02 求职意向 -->
+      <view class="form-section anim-fade-up delay-2">
+        <view class="section-head">
+          <view class="section-badge">
+            <text class="badge-num">2</text>
+            <view class="badge-tail"></view>
+          </view>
+          <view class="section-title-wrap">
+            <text class="section-title">求职意向</text>
+            <text class="section-subtitle">明确你的方向 →</text>
+          </view>
+        </view>
+
+        <view class="section-body">
+          <view class="input-group">
+            <text class="input-label">目标职位 <text class="required">★</text></text>
+            <view class="input-wrapper">
+              <input
+                class="input-field"
+                placeholder="例如：前端开发工程师"
+                placeholder-class="input-placeholder"
+                data-field="targetPosition"
+                data-value=""
+                bindinput="onInput"
+                value="{{formData.targetPosition}}"
+              />
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 03 教育背景 -->
+      <view class="form-section anim-fade-up delay-3">
+        <view class="section-head">
+          <view class="section-badge">
+            <text class="badge-num">3</text>
+            <view class="badge-tail"></view>
+          </view>
+          <view class="section-title-wrap">
+            <text class="section-title">教育背景</text>
+            <text class="section-subtitle">学历与专业</text>
+          </view>
+        </view>
+
+        <view class="section-body">
+          <view class="input-group">
+            <text class="input-label">学历</text>
+            <view class="input-wrapper">
+              <input
+                class="input-field"
+                placeholder="本科 / 硕士 / 博士"
+                placeholder-class="input-placeholder"
+                data-field="education"
+                data-value=""
+                bindinput="onInput"
+                value="{{formData.education}}"
+              />
+            </view>
+          </view>
+
+          <view class="input-row">
+            <view class="input-group half">
+              <text class="input-label">学校</text>
+              <view class="input-wrapper">
+                <input
+                  class="input-field"
+                  placeholder="学校名称"
+                  placeholder-class="input-placeholder"
+                  data-field="school"
+                  data-value=""
+                  bindinput="onInput"
+                  value="{{formData.school}}"
+                />
+              </view>
+            </view>
+            <view class="input-group half">
+              <text class="input-label">毕业年份</text>
+              <view class="input-wrapper">
+                <input
+                  class="input-field"
+                  placeholder="2024"
+                  placeholder-class="input-placeholder"
+                  type="number"
+                  data-field="graduationYear"
+                  data-value=""
+                  bindinput="onInput"
+                  value="{{formData.graduationYear}}"
+                />
+              </view>
+            </view>
+          </view>
+
+          <view class="input-group">
+            <text class="input-label">专业</text>
+            <view class="input-wrapper">
+              <input
+                class="input-field"
+                placeholder="计算机科学与技术"
+                placeholder-class="input-placeholder"
+                data-field="major"
+                data-value=""
+                bindinput="onInput"
+                value="{{formData.major}}"
+              />
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 04 工作经历 -->
+      <view class="form-section anim-fade-up delay-4">
+        <view class="section-head">
+          <view class="section-badge">
+            <text class="badge-num">4</text>
+            <view class="badge-tail"></view>
+          </view>
+          <view class="section-title-wrap">
+            <text class="section-title">工作 / 实习经历</text>
+            <text class="section-subtitle">量化你的成果</text>
+          </view>
+        </view>
+
+        <view class="section-body">
+          <view class="input-group">
+            <text class="input-label">经历描述</text>
+            <view class="textarea-wrapper">
+              <textarea
+                class="input-field"
+                placeholder="请描述真实的工作内容、职责和结果；有真实数据再填写数字"
+                placeholder-class="input-placeholder"
+                data-field="workExperience"
+                data-value=""
+                bindinput="onInput"
+                value="{{formData.workExperience}}"
+                maxlength="2000"
+                auto-height
+              ></textarea>
+              <view class="char-count">
+                <text class="count-num">{{formData.workExperience.length}}</text>
+                <text class="count-max">/ 2000</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 05 项目经验 -->
+      <view class="form-section anim-fade-up delay-5">
+        <view class="section-head">
+          <view class="section-badge">
+            <text class="badge-num">5</text>
+            <view class="badge-tail"></view>
+          </view>
+          <view class="section-title-wrap">
+            <text class="section-title">项目经验</text>
+            <text class="section-subtitle">展现你的能力 ✦</text>
+          </view>
+        </view>
+
+        <view class="section-body">
+          <view class="input-group">
+            <text class="input-label">项目描述</text>
+            <view class="textarea-wrapper">
+              <textarea
+                class="input-field"
+                placeholder="请描述你参与的项目、你的角色、使用的技术、取得的成果"
+                placeholder-class="input-placeholder"
+                data-field="projectExperience"
+                data-value=""
+                bindinput="onInput"
+                value="{{formData.projectExperience}}"
+                maxlength="2000"
+                auto-height
+              ></textarea>
+              <view class="char-count">
+                <text class="count-num">{{formData.projectExperience.length}}</text>
+                <text class="count-max">/ 2000</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 06 技能证书 -->
+      <view class="form-section anim-fade-up delay-6">
+        <view class="section-head">
+          <view class="section-badge">
+            <text class="badge-num">6</text>
+            <view class="badge-tail"></view>
+          </view>
+          <view class="section-title-wrap">
+            <text class="section-title">技能证书</text>
+            <text class="section-subtitle">你的硬实力</text>
+          </view>
+        </view>
+
+        <view class="section-body">
+          <view class="input-group">
+            <text class="input-label">专业技能</text>
+            <view class="textarea-wrapper">
+              <textarea
+                class="input-field"
+                placeholder="例如：Vue/React、Node.js、Python、MySQL..."
+                placeholder-class="input-placeholder"
+                data-field="skills"
+                data-value=""
+                bindinput="onInput"
+                value="{{formData.skills}}"
+                maxlength="500"
+                auto-height
+              ></textarea>
+              <view class="char-count">
+                <text class="count-num">{{formData.skills.length}}</text>
+                <text class="count-max">/ 500</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="input-group">
+            <text class="input-label">证书奖项</text>
+            <view class="textarea-wrapper">
+              <textarea
+                class="input-field"
+                placeholder="例如：CET-6、驾驶证、ACM 竞赛奖项..."
+                placeholder-class="input-placeholder"
+                data-field="certificates"
+                data-value=""
+                bindinput="onInput"
+                value="{{formData.certificates}}"
+                maxlength="500"
+                auto-height
+              ></textarea>
+              <view class="char-count">
+                <text class="count-num">{{formData.certificates.length}}</text>
+                <text class="count-max">/ 500</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 07 自我评价 -->
+      <view class="form-section last-section anim-fade-up delay-6">
+        <view class="section-head">
+          <view class="section-badge">
+            <text class="badge-num">7</text>
+            <view class="badge-tail"></view>
+          </view>
+          <view class="section-title-wrap">
+            <text class="section-title">自我评价</text>
+            <text class="section-subtitle">一句话总结你 ♡</text>
+          </view>
+        </view>
+
+        <view class="section-body">
+          <view class="input-group">
+            <view class="textarea-wrapper">
+              <textarea
+                class="input-field"
+                placeholder="简单描述你的优势、性格特点、职业规划"
+                placeholder-class="input-placeholder"
+                data-field="selfAssessment"
+                data-value=""
+                bindinput="onInput"
+                value="{{formData.selfAssessment}}"
+                maxlength="500"
+                auto-height
+              ></textarea>
+              <view class="char-count">
+                <text class="count-num">{{formData.selfAssessment.length}}</text>
+                <text class="count-max">/ 500</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-bar">
+    <view class="bar-decoration">
+      <view class="deco-dot"></view>
+      <view class="deco-line"></view>
+      <view class="deco-dot"></view>
+    </view>
+    <button
+      class="submit-btn anim-fade-up delay-5 {{isSubmitting ? 'submitting' : ''}}"
+      bindtap="submitForm"
+      disabled="{{isSubmitting}}"
+    >
+      <view class="btn-shimmer"></view>
+      <view class="btn-content" wx:if="{{!isSubmitting}}">
+        <text class="btn-icon">✨</text>
+        <text class="btn-text">AI 生成简历</text>
+        <text class="btn-arrow">→</text>
+      </view>
+      <view class="btn-loading" wx:if="{{isSubmitting}}">
+        <text class="loading-text">生成中，请稍候...</text>
+      </view>
+    </button>
+  </view>
+</view>

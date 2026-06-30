@@ -1,0 +1,152 @@
+page {
+  /* 手绘温暖风配色 - 奶油+焦糖+暖灰 */
+  --primary: #e07a5f;
+  --primary-light: #f2a78e;
+  --primary-dark: #c45f44;
+  --accent: #81b29a;
+  --accent-light: #a8c9b8;
+  --accent-warm: #f2cc8f;
+  --highlight: #3d405b;
+
+  --success: #81b29a;
+  --warning: #f2cc8f;
+  --danger: #e76f51;
+  --info: #81b29a;
+
+  --text-primary: #3d405b;
+  --text-secondary: #6b6f8a;
+  --text-muted: #9ca0b0;
+  --text-inverse: #fffaf5;
+  --text-accent: #e07a5f;
+
+  --bg-page: #fdf6ec;
+  --bg-card: #fffaf5;
+  --bg-soft: #faf2e7;
+  --bg-input: #faf2e7;
+
+  --border-light: #f0e6d6;
+  --border-medium: #e0d4c0;
+  --border-warm: #e8dcc8;
+
+  /* 手绘风阴影 - 柔和偏移 */
+  --shadow-xs: 2rpx 2rpx 6rpx rgba(61, 64, 91, 0.04);
+  --shadow-sm: 3rpx 4rpx 12rpx rgba(61, 64, 91, 0.06);
+  --shadow-md: 4rpx 6rpx 20rpx rgba(61, 64, 91, 0.08);
+  --shadow-lg: 6rpx 10rpx 30rpx rgba(61, 64, 91, 0.1);
+  --shadow-warm: 3rpx 4rpx 16rpx rgba(224, 122, 95, 0.12);
+}
+
+.container {
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fffaf5;
+  border: none;
+  border-radius: 28rpx;
+  padding: 26rpx 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+  box-shadow: var(--shadow-warm);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:active {
+  opacity: 0.88;
+  transform: translateY(2rpx);
+}
+
+.btn-secondary {
+  background: #fffaf5;
+  color: var(--primary);
+  border: 2rpx solid var(--primary);
+  border-radius: 28rpx;
+  padding: 24rpx 42rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:active {
+  background: var(--bg-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: 28rpx;
+  padding: 24rpx 42rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 28rpx;
+  padding: 36rpx;
+  box-shadow: var(--shadow-sm);
+  border: 2rpx solid var(--border-light);
+}
+
+.input-group {
+  margin-bottom: 28rpx;
+}
+
+.input-label {
+  display: block;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  margin-bottom: 12rpx;
+  font-weight: 600;
+}
+
+.input-field {
+  width: 100%;
+  height: 96rpx;
+  padding: 0 28rpx;
+  border: 2rpx solid var(--border-light);
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  line-height: 96rpx;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+.input-field:focus {
+  border-color: var(--primary);
+  background: #fffaf5;
+  box-shadow: 0 0 0 6rpx rgba(224, 122, 95, 0.1);
+}
+
+.input-field.textarea {
+  min-height: 200rpx;
+  line-height: 1.7;
+  padding: 24rpx 28rpx;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5rpx;
+}
+
+.page-subtitle {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.section-label {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+  font-weight: 600;
+}

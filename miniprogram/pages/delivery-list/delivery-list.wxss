@@ -1,0 +1,245 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60rpx 32rpx 24rpx;
+  background: var(--bg-card);
+  border-bottom: 1rpx solid var(--border-light);
+}
+
+.nav-back {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-soft);
+  border-radius: 12rpx;
+}
+
+.back-icon {
+  font-size: 30rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nav-action {
+  width: auto;
+}
+
+.add-btn {
+  font-size: 26rpx;
+  color: var(--primary);
+  background: rgba(13, 115, 119, 0.08);
+  padding: 10rpx 20rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.stats-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--bg-card);
+  margin: 24rpx 32rpx;
+  padding: 28rpx 16rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid var(--border-light);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 6rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 56rpx;
+  background: var(--border-light);
+}
+
+.filter-section {
+  display: flex;
+  gap: 12rpx;
+  padding: 0 32rpx 20rpx;
+  overflow-x: auto;
+}
+
+.filter-tag {
+  padding: 12rpx 24rpx;
+  background: var(--bg-card);
+  border: 1rpx solid var(--border-light);
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.filter-tag.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.delivery-scroll {
+  flex: 1;
+  padding: 0 32rpx 100rpx;
+}
+
+.delivery-card {
+  background: var(--bg-card);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid var(--border-light);
+  transition: opacity 0.2s ease;
+}
+
+.delivery-card:active {
+  opacity: 0.8;
+}
+
+.delivery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+}
+
+.company-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.company-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6rpx;
+}
+
+.position-name {
+  font-size: 26rpx;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.status-badge {
+  padding: 6rpx 16rpx;
+  background: var(--status-color);
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  color: #ffffff;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.delivery-body {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.delivery-detail {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.detail-icon {
+  font-size: 26rpx;
+}
+
+.detail-text {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.delivery-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14rpx;
+  border-top: 1rpx solid var(--border-light);
+}
+
+.salary {
+  font-size: 26rpx;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.action-btn.edit {
+  color: var(--primary);
+}
+
+.action-btn.delete {
+  color: var(--danger);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 72rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: var(--text-muted);
+}
